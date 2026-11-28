@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block hero %}
+<section class="hero">
+  <div class="wrap">
+    <h1>Work from a café that actually works.</h1>
+    <p class="lede">Wi-Fi, sockets, seats and coffee prices for laptop-friendly cafés in London.</p>
+
+    <form id="filters" class="panel finder" method="get" action="{{ url_for('index') }}" role="search">
+      <div class="row">
+        <div class="field grow">
+          <label for="q">Search by name or area</label>
+          <input id="q" name="q" type="search" maxlength="80" value="{{ args.get('q', '') }}">
+        </div>
+        <div class="field">
+          <label for="location">Area</label>
+          <select id="location" name="location">
+            <option value="">All areas</option>
+            {% for place in locations %}<option value="{{ place }}"{% if args.get('location') == place %} selected{% endif %}>{{ place }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort">Sort by</label>
+          <select id="sort" name="sort">
+            {% for value, label in sorts %}<option value="{{ value }}"{% if args.get('sort', 'name') == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="row bottom">
+        <fieldset class="field">
+          <legend>I need</legend>
+          <div class="chips">
+            {% for key, (column, label, missing, icon) in features.items() %}
+              <label class="chip"><input type="checkbox" name="{{ key }}" value="1"{% if args.get(key) == '1' %} checked{% endif %}><span><span aria-hidden="true">{{ icon }}</span> {{ label }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <div class="row actions">
+          <button class="btn" type="submit">Show cafés</button>
+          {% if filtered %}<a href="{{ url_for('index') }}">Clear filters</a>{% endif %}
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+  <h2 class="count" aria-live="polite">{% if filtered %}{{ cafes|length }} of {{ total }} cafés match{% else %}{{ total }} cafés{% endif %}</h2>
+  <div class="grid">
+    {% for cafe in cafes %}
+      {% include "_card.html" %}
+    {% else %}
+      <div class="panel empty">
+        <h3>No cafés match those filters</h3>
+        <p>Remove a filter or search for a different area. Know a place that fits? <a href="{{ url_for('add_cafe') }}">Add it to the list</a>.</p>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

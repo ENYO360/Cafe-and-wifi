@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Admin log in | Desk &amp; Brew{% endblock %}
+
+{% block content %}
+  <form class="panel form narrow" method="post" action="{{ url_for('login', next=request.args.get('next')) }}">
+    <h1>Admin log in</h1>
+    <p class="hint">Admins can delete cafés. Everyone else can browse and add cafés without logging in.</p>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn" type="submit">Log in</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ cafe.name }}, {{ cafe.location }} | Desk &amp; Brew{% endblock %}
+
+{% block content %}
+  <p class="back"><a href="{{ url_for('index') }}">Back to all cafés</a></p>
+  <div class="detail">
+    <div class="thumb big">
+      <img class="photo" src="{{ cafe.img_url }}" alt="Photo of {{ cafe.name }}" width="960" height="600" referrerpolicy="no-referrer">
+    </div>
+    <div>
+      <h1>{{ cafe.name }}</h1>
+      {% include "_features.html" %}
+      <dl class="facts">
+        <dt>Area</dt><dd>{{ cafe.location }}</dd>
+        <dt>Seats</dt><dd>{{ cafe.seats_label }}</dd>
+        <dt>Coffee</dt><dd>{{ cafe.coffee_price }}</dd>
+      </dl>
+      <p><a class="btn" href="{{ cafe.map_url }}" target="_blank" rel="noopener noreferrer">Open in maps</a></p>
+      {% if is_admin %}
+        <form method="post" action="{{ url_for('delete_cafe', cafe_id=cafe.id) }}" data-confirm="Delete {{ cafe.name }}? This cannot be undone.">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn danger" type="submit">Delete this café</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

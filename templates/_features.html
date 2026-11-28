@@ -1,0 +1,5 @@
+<ul class="feats" aria-label="Facilities">
+  {% for f in cafe.features %}
+    <li class="feat f-{{ f.key }} {{ 'on' if f.on else 'off' }}">{% if f.on %}<span aria-hidden="true">{{ f.icon }}</span> {% endif %}{{ f.text }}</li>
+  {% endfor %}
+</ul>

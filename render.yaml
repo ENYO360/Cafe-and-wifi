@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: desk-and-brew
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true   # Render invents a long random value for you
+      - key: ADMIN_PASSWORD
+        sync: false           # you type this in the Render dashboard; it never goes into Git

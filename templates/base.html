@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Desk &amp; Brew: laptop-friendly cafés in London{% endblock %}</title>
+  <meta name="description" content="Find London cafés with reliable Wi-Fi, power sockets, enough seats and fair coffee prices.">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="{{ url_for('index') }}">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#ffd60a" stroke="#000" stroke-width="2"/><path d="M8 12h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M21 14h2a3 3 0 0 1 0 6h-2" fill="none" stroke="#000" stroke-width="2"/><path d="M12 6c0 2 2 2 2 4M17 6c0 2 2 2 2 4" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg>
+        Desk &amp; Brew
+      </a>
+      <nav aria-label="Main">
+        <a href="{{ url_for('index') }}">Browse cafés</a>
+        <a class="btn small" href="{{ url_for('add_cafe') }}">Add a café</a>
+        {% if is_admin %}
+          <form class="inline" method="post" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="linkbtn" type="submit">Log out of admin</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('login') }}">Admin</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="wrap" role="status">
+        {% for category, message in messages %}<p class="flash {{ category }}">{{ message }}</p>{% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block hero %}{% endblock %}
+  <main id="main" class="wrap">{% block content %}{% endblock %}</main>
+
+  <footer>
+    <div class="wrap">Desk &amp; Brew is a student project built with Flask. Details can go out of date, so check a café's opening hours before you go.</div>
+  </footer>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

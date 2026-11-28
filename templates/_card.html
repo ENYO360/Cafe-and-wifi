@@ -1,0 +1,21 @@
+<article class="card">
+  <a class="thumb" href="{{ url_for('cafe_detail', cafe_id=cafe.id) }}" tabindex="-1" aria-hidden="true">
+    <img class="photo" src="{{ cafe.img_url }}" alt="" width="640" height="400" loading="lazy" referrerpolicy="no-referrer">
+    <span class="price">Coffee {{ cafe.coffee_price }}</span>
+  </a>
+  <div class="body">
+    <h3><a href="{{ url_for('cafe_detail', cafe_id=cafe.id) }}">{{ cafe.name }}</a></h3>
+    <p class="fact">{{ cafe.location }}</p>
+    <p class="fact">{{ cafe.seats_label }} seats</p>
+    {% include "_features.html" %}
+  </div>
+  <div class="foot">
+    <a class="btn small ghost" href="{{ cafe.map_url }}" target="_blank" rel="noopener noreferrer">Open map</a>
+    {% if is_admin %}
+      <form class="inline" method="post" action="{{ url_for('delete_cafe', cafe_id=cafe.id) }}" data-confirm="Delete {{ cafe.name }}? This cannot be undone.">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn small danger" type="submit">Delete</button>
+      </form>
+    {% endif %}
+  </div>
+</article>
